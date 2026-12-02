@@ -1,6 +1,6 @@
 {
   "name": "com.melcloud.extension",
-  "version": "25.3.4",
+  "version": "25.3.5",
   "private": true,
   "description": "Extension for MELCloud Homey App",
   "homepage": "https://github.com/OlivierZal/com.melcloud.extension/",
