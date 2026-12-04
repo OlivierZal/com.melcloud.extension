@@ -6,7 +6,7 @@ import type SdkManagerSettings from 'homey/manager/settings'
 // members are picked one by one from the kit generic: a second parent
 // declaring the same member would resolve silently towards the SDK's
 // wide type; the SDK class supplies everything else.
-export interface ManagerSettings extends SdkManagerSettings {
+interface ManagerSettings extends SdkManagerSettings {
   readonly get: TypedManagerSettings<HomeySettings>['get']
   readonly set: TypedManagerSettings<HomeySettings>['set']
   readonly unset: TypedManagerSettings<HomeySettings>['unset']
