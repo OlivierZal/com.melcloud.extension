@@ -175,7 +175,7 @@ export default class MELCloudExtensionApp extends App {
 
   // Parses "category.messageId" (e.g. "error.notFound") into a log entry
   // and broadcasts it to the settings UI via realtime events.
-  public pushToUI(name: string, params?: ListenerParams): void {
+  public pushToUI(name: string, params: ListenerParams = {}): void {
     const [messageId = '', category = messageId] = name.split('.').toReversed()
     // The SDK interpolates a dense record of string tags; the params are
     // sparse by design (each message names its own), so only the tags
@@ -184,7 +184,7 @@ export default class MELCloudExtensionApp extends App {
     // signature; a type alias would read `unknown`, and the family keeps
     // interfaces): `String()` is their only consumer, measured 2026-11-04.
     const tags = Object.fromEntries(
-      Object.entries(params ?? {}).map(([key, value]) => [key, String(value)]),
+      Object.entries(params).map(([key, value]) => [key, String(value)]),
     )
     const translated = this.homey.__(`log.${messageId}`, tags)
     const newLog: TimestampedLog = {
