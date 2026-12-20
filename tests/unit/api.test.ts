@@ -12,6 +12,10 @@ import { toOutdoorSources } from '../../lib/to-outdoor-sources.mts'
 import { createMockDevice } from '../mocks.ts'
 import api from '../../api.mts'
 
+const COMBINING_ACUTE_ACCENT = '\u{301}'
+
+const E_WITH_ACUTE = '\u{E9}'
+
 const classicDevice = createMockDevice({
   capabilities: [
     'measure_temperature',
@@ -199,10 +203,10 @@ describe('api', () => {
     // sorted by name.
     it.each([
       {
-        classicName: 'Re\u{301}sidence ',
+        classicName: `Re${COMBINING_ACUTE_ACCENT}sidence `,
         description: 'merges names differing only in spacing or composition',
-        homeName: 'R\u{E9}sidence',
-        rows: ['R\u{E9}sidence'],
+        homeName: `R${E_WITH_ACUTE}sidence`,
+        rows: [`R${E_WITH_ACUTE}sidence`],
       },
       {
         classicName: 'domicile',

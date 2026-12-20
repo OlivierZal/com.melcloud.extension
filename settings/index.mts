@@ -248,7 +248,7 @@ const displayLog = (log: TimestampedLog): void => {
     return
   }
   topDay.value = day
-  logs.insertBefore(rowElement, logs.firstChild)
+  logs.prepend(rowElement)
   logs.insertBefore(createDayElement(log.time), rowElement)
 }
 
