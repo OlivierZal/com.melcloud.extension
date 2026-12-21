@@ -1,7 +1,9 @@
 /* Shared two-column grid: every row's time cell takes the width of the
    longest one, so the messages align across rows whatever the relative
-   time's length ("il y a 1 heure" vs "il y a 13 heures"). */
-#logs {
+   time's length ("il y a 1 heure" vs "il y a 13 heures"). The Homey class
+   the element carries keeps the rule above the injected sheet's (0,1,1),
+   which a class alone would lose to. */
+.homey-form-group.logs {
   display: grid;
   gap: 1em;
   grid-template-columns: max-content minmax(0, 1fr);
