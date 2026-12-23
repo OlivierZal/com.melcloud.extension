@@ -260,6 +260,49 @@ describe(MELCloudListener, () => {
     ).toHaveBeenCalledWith(26)
   })
 
+  it('should ask for no less than a unit takes while it cools', async () => {
+    const harness = createHarness({
+      outdoorTemperature: 20,
+      targetTemperature: 14,
+    })
+
+    await harness.listener.listenToThermostatMode()
+
+    expect(
+      getInstance(harness, 'target_temperature').setValue,
+    ).toHaveBeenCalledWith(16)
+    expect(harness.settingsStore.adjustments).toStrictEqual({
+      'ac-1': { previous: 14, written: 16 },
+    })
+  })
+
+  // Asked for less, the unit holds its minimum, and the MELCloud app shows
+  // that value on the tile a second after the write.
+  it('should not take the minimum a unit holds for a manual change', async () => {
+    const harness = createHarness({
+      outdoorTemperature: 20,
+      targetTemperature: 14,
+    })
+    await harness.listener.listenToThermostatMode()
+
+    await getInstance(harness, 'target_temperature').listener(16)
+    await settleListeners()
+
+    expect(comfortOf(harness)).toBe(14)
+  })
+
+  it('should keep a manual target under that minimum as the comfort value', async () => {
+    const harness = createHarness({ outdoorTemperature: 20 })
+    await harness.listener.listenToThermostatMode()
+
+    await getInstance(harness, 'target_temperature').listener(12)
+    await settleListeners()
+
+    expect(harness.settingsStore.adjustments).toStrictEqual({
+      'ac-1': { previous: 12, written: 16 },
+    })
+  })
+
   it('should ignore a target change matching the calculated value', async () => {
     const harness = createHarness()
     await harness.listener.listenToThermostatMode()

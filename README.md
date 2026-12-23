@@ -40,6 +40,7 @@ Nothing is adjusted until step 3 is done. The units you already had when you ins
 
 - Only "Cool" counts: in any other "Thermostat mode", "Automatic" included, a unit is left alone. Air-to-water heat pumps and energy recovery ventilators are never adjusted.
 - A target you set by hand while a unit cools becomes your own temperature. If it is more than 8 °C below the outdoor temperature, the extension raises it again and brings your value back when the adjustment stops.
+- A unit takes no target below 16 °C while it cools. If your own temperature is lower, the extension sets 16 °C, and still brings your own temperature back when the unit stops cooling.
 - "Homey weather" is read again every 15 minutes while a unit cools, and a device's reading is followed as it changes. When the outdoor temperature cannot be read, your own temperature applies.
 - An air-to-air unit can serve as a source only through its "Outdoor temperature", which MELCloud Classic units have and MELCloud Home units do not.
 - The settings page shows one field per MELCloud building; a unit it cannot place in a building gets a field of its own. To search a long list of sources, tap the field a second time and type.

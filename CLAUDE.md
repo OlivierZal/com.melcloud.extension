@@ -364,7 +364,16 @@ failed:`, carries its Homey id (it carried `device.name` until
   assume it.
 - Both ATA drivers share `thermostat_mode` values (incl. `cool`) and
   the 10–31 °C `target_temperature` range; the setpoint ceiling is read
-  from `capabilitiesObj` at runtime (31 °C fallback).
+  from `capabilitiesObj` at runtime (31 °C fallback). The floor is a
+  constant, `MIN_COOLING_TEMPERATURE` (16 °C): that range is the
+  manifest's, one for every mode, where MELCloud holds a unit within its
+  own range per mode, which starts at 16 °C in cooling on every unit read
+  so far. A target computed under it came back on the tile as 16 °C a
+  second after the write, was taken for a change made by hand, and cost
+  the user their own temperature: 16 °C was what the unit got back when
+  it stopped cooling (until 2026-12-23, seen in the suite, not reported).
+  A unit whose cooling range starts higher would still do that; none is
+  known here.
 - The comfort setpoint and the debt are ONE record, not two. It is the
   `previous` member of the `adjustments` entry (below): what the device
   held when the app engaged is both the floor the calculation uses and

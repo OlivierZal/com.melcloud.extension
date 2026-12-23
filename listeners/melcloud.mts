@@ -23,6 +23,13 @@ const SETPOINT_STEP = 0.5
 
 const ceilToSetpointStep = (value: number): number =>
   Math.ceil(value / SETPOINT_STEP) * SETPOINT_STEP
+
+// The lowest setpoint a unit takes while it cools. Asked for less, it
+// holds this one and its tile shows it: a value this app did not ask for,
+// so one it would read as chosen by hand. A constant, because the range a
+// device advertises to Homey is the same in every mode.
+const MIN_COOLING_TEMPERATURE = 16
+
 // Fallback ceiling when the capability options do not advertise a max
 // (both MELCloud ATA drivers ship `target_temperature` with max 31 °C)
 const MAX_TEMPERATURE = 31
@@ -177,10 +184,12 @@ export class MELCloudListener {
   // Calculates the automatic cooling target:
   // - At least the user-defined threshold (minimum comfort temperature)
   // - At least outdoor temperature minus GAP_TEMPERATURE (efficiency floor)
+  // - At least the lowest setpoint a unit takes while it cools
   // - At most the device's advertised setpoint ceiling
   //
-  // Each floor is a term only when it is known: no outdoor reading means
-  // no efficiency floor, not a floor computed from a stand-in number.
+  // Each of the first two is a term only when it is known: no outdoor
+  // reading means no efficiency floor, not a floor computed from a
+  // stand-in number.
   #getTargetTemperature(): number | null {
     const outdoor = this.#source.value
     const floors = [
@@ -193,7 +202,10 @@ export class MELCloudListener {
     // replaces.
     return floors.length === 0
       ? null
-      : Math.min(Math.max(...floors), this.#getMaxTemperature())
+      : Math.min(
+          Math.max(...floors, MIN_COOLING_TEMPERATURE),
+          this.#getMaxTemperature(),
+        )
   }
 
   // The comfort setpoint IS the value this app owes the device back, so
