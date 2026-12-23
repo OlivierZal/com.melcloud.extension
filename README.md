@@ -45,6 +45,7 @@ Nothing is adjusted until step 3 is done. The units you already had when you ins
 - The settings page shows one field per MELCloud building; a unit it cannot place in a building gets a field of its own. To search a long list of sources, tap the field a second time and type.
 - "History", at the bottom of the settings page, lists what the extension did and what went wrong. If a source no longer exists, for example, the units that used it are skipped and the others keep running.
 - To be sure your own temperatures are back before you disable or uninstall the extension, switch the adjustment off first.
+- On Homey v13.7.1 or later, Homey lists what the extension may do before you install it: view your devices, control them, and view the location of your Homey. The location is where Homey keeps its weather: the extension uses it for the outdoor temperature of "Homey weather", and for nothing else. You can also limit the extension to selected devices. Select your air-to-air heat pumps and the devices whose temperature you use as a source: a heat pump left out is not adjusted, and a source left out cannot be read.
 
 ## Supported languages
 

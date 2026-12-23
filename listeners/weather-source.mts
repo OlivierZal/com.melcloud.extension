@@ -60,10 +60,14 @@ export class WeatherOutdoorSource extends OutdoorSource {
   }
 
   // Routed through the connected homey-api session: the app-side
-  // ManagerApi rejects with `Missing Session`, and homey-api ships no
-  // weather manager wrapper (absent from its local specification). A
-  // failed fetch reads as "no measurement": the targets fall back to
-  // the user thresholds until the next poll succeeds.
+  // ManagerApi rejects with `Missing Session`. The generic `call` dates
+  // from a homey-api that listed no weather manager; its specification
+  // lists one since (read in 3.21.3), over this same endpoint. Homey
+  // files it under `homey.geolocation.readonly`, which the manifest's
+  // `apiScopes` therefore names: without it, a Homey that holds the
+  // session to its scopes answers `Missing Scopes`. A failed fetch
+  // reads as "no measurement": the targets fall back to the user
+  // thresholds until the next poll succeeds.
   async #fetchTemperature(): Promise<unknown> {
     try {
       const report = await this.app.api.call({

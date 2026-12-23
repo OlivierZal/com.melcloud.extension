@@ -448,12 +448,42 @@ failed:`, carries its Homey id (it carried `device.name` until
 - The Homey weather (home-screen temperature) is served by the LOCAL
   weather manager. Route it through the connected homey-api session's
   generic `call({method, path: '/api/manager/weather/weather'})`: the
-  app-side `homey.api.get` rejects with `Missing Session`, and homey-api
-  ships no weather manager wrapper (absent from its local
-  specification). Read `temperatureCelsius`, not `temperature`
-  (unit-dependent); poll it (no push events), readings are sanitized by
-  `lib/to-temperature.mts` (anything non-finite reads as null, never
-  0/NaN).
+  app-side `homey.api.get` rejects with `Missing Session`. The generic
+  call dates from a homey-api that listed no weather manager; its
+  specification lists one since (`ManagerWeather.getWeather`, read in
+  3.21.3), over the same endpoint, and the call was left as it is. Read
+  `temperatureCelsius`, not `temperature` (unit-dependent); poll it (no
+  push events), readings are sanitized by `lib/to-temperature.mts`
+  (anything non-finite reads as null, never 0/NaN).
+- The Web API session (`createAppAPI`) is held to the manifest's
+  `apiScopes` on Homey v13.7.1 and later; older versions ignore the key
+  and grant everything. Three scopes, each for calls the session makes:
+  `homey.device.readonly` (listing the devices, reading and watching
+  their capabilities), `homey.device.control` (writing a target
+  temperature) and `homey.geolocation.readonly`, the one to remember:
+  the Homey weather names no manager in the code, and Homey files its
+  endpoint under the location's scope (homey-api's specification says
+  so). Measured on a Homey at 13.7.1-rc.3 (2026-12-23), a temporary GET
+  route making that one call: with the two device scopes alone the
+  weather answers `Missing Scopes` while the devices are read as
+  before, and with the third it answers. Without it the DEFAULT source
+  would read as "no measurement" on every such Homey, and nothing would
+  say why. The control scope was read in the specification
+  (`setCapabilityValue`), not measured: that takes a write to a real
+  unit. A scope cannot be added for free: an update that asks for one
+  more is installed on no Homey until its owner accepts it by hand. So
+  a new call made with that session is checked against the `scopes` of
+  its operation in homey-api's specification BEFORE it is written, and
+  `tests/unit/api-scopes.test.ts` pins the list. The scopes do not
+  limit the SDK: the call to com.melcloud goes through
+  `homey:app:com.mecloud`. Apart from the scopes, the owner of a Homey
+  at v13.7.1 or later may limit the session to selected devices,
+  whatever the manifest says: `getDevices` then lists those alone, a
+  call about another answers `403 Device Not Allowed`, and Homey
+  restarts the app at each change. The app reads its devices at every
+  start, a failed read is "unknown" and a source it cannot reach "not
+  found", so it follows a selection without a change: a heat pump left
+  out is not adjusted, a source left out is not read.
 
 ## Naming & authored-content conventions
 
