@@ -26,6 +26,11 @@
       "path": "/cooling/auto-adjustment"
     }
   },
+  "apiScopes": [
+    "homey.device.readonly",
+    "homey.device.control",
+    "homey.geolocation.readonly"
+  ],
   "author": {
     "email": "olivier.zalmanski@me.com",
     "name": "Olivier Zalmanski"
