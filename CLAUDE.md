@@ -482,8 +482,16 @@ failed:`, carries its Homey id (it carried `device.name` until
   call about another answers `403 Device Not Allowed`, and Homey
   restarts the app at each change. The app reads its devices at every
   start, a failed read is "unknown" and a source it cannot reach "not
-  found", so it follows a selection without a change: a heat pump left
-  out is not adjusted, a source left out is not read.
+  found", so it follows a selection with no change to its code: a heat
+  pump left out is not adjusted, a source left out is not read. One
+  cost is the platform's, and no code here can lift it: a heat pump
+  taken out WHILE it carries an adjustment can no longer be written to,
+  so it keeps the target the extension gave it. Its entry stays on
+  record (`#reconcileAdjustments` leaves the entry of a device Homey no
+  longer lists in place) and is judged again at the first pass that
+  lists the device, which is when its own temperature can go back. The
+  README therefore asks for the adjustment to be switched off first, as
+  before an uninstall.
 
 ## Naming & authored-content conventions
 
