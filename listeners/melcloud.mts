@@ -42,6 +42,9 @@ export class MELCloudListener {
 
   readonly #device: HomeyAPIV3Local.ManagerDevices.Device
 
+  // Whether the unit cools, as the last mode heard says.
+  #isCooling = false
+
   readonly #names: Names
 
   readonly #source: OutdoorSource
@@ -64,6 +67,7 @@ export class MELCloudListener {
   }
 
   public async destroy(): Promise<void> {
+    this.#isCooling = false
     await this.#destroyTemperature()
     this.#source.detach(this)
     if (this.#thermostatModeListener !== null) {
@@ -90,6 +94,7 @@ export class MELCloudListener {
     this.#thermostatModeListener = this.#device.makeCapabilityInstance(
       THERMOSTAT_MODE,
       (value) => {
+        this.#isCooling = value === COOL
         fireAndForget(
           (async (): Promise<void> => {
             this.#app.pushToUI('listened', {
@@ -97,7 +102,7 @@ export class MELCloudListener {
               name: this.#device.name,
               value,
             })
-            if (value === COOL) {
+            if (this.#isCooling) {
               await this.#listenToTargetTemperature()
               return
             }
@@ -113,7 +118,8 @@ export class MELCloudListener {
       capability: this.#names.thermostatMode,
       name: this.#device.name,
     })
-    if (currentThermostatMode === COOL) {
+    this.#isCooling = currentThermostatMode === COOL
+    if (this.#isCooling) {
       await this.#listenToTargetTemperature()
     }
   }
@@ -166,6 +172,47 @@ export class MELCloudListener {
     await this.#app.revertAdjustment(this.#device)
   }
 
+  // The current target temperature seeds the user threshold; a manual
+  // change away from the auto-calculated value becomes the new threshold.
+  async #engage(temperature: number | null): Promise<void> {
+    // The unit stopped and started again while its source answered: the
+    // earlier wait has engaged.
+    if (this.#targetTemperatureListener !== null) {
+      return
+    }
+    // A setpoint this app cannot read is one it cannot give back, so the
+    // device is left alone rather than adjusted into a debt that could
+    // never be repaid.
+    if (temperature === null) {
+      this.#refuseUnreadableSetpoint()
+      return
+    }
+    this.#targetTemperatureListener = this.#device.makeCapabilityInstance(
+      TARGET_TEMPERATURE,
+      (value) => {
+        const manual = toTemperature(value)
+        if (manual === null || manual === this.#getTargetTemperature()) {
+          return
+        }
+        this.#app.pushToUI('listened', {
+          capability: this.#names.temperature,
+          name: this.#device.name,
+          value: formatTemperature(manual),
+        })
+        fireAndForget(
+          this.#setThreshold(manual),
+          this.#app,
+          'Failed to set the temperature threshold',
+        )
+      },
+    )
+    this.#app.pushToUI('created', {
+      capability: this.#names.temperature,
+      name: this.#device.name,
+    })
+    await this.#setThreshold(this.#comfortTemperature(temperature))
+  }
+
   async #getCapabilityValue(
     capabilityId: string,
   ): Promise<boolean | number | string | null> {
@@ -216,8 +263,6 @@ export class MELCloudListener {
     return this.#app.adjustments[this.#device.id]?.previous ?? null
   }
 
-  // The current target temperature seeds the user threshold; a manual
-  // change away from the auto-calculated value becomes the new threshold.
   async #listenToTargetTemperature(): Promise<void> {
     if (this.#targetTemperatureListener !== null) {
       return
@@ -226,37 +271,13 @@ export class MELCloudListener {
     const temperature = toTemperature(
       await this.#getCapabilityValue(TARGET_TEMPERATURE),
     )
-    // A setpoint this app cannot read is one it cannot give back, so the
-    // device is left alone rather than adjusted into a debt that could
-    // never be repaid.
-    if (temperature === null) {
-      this.#refuseUnreadableSetpoint()
+    // The source took its time to answer, and the unit stopped cooling, or
+    // was released, meanwhile: neither found anything to undo.
+    if (!this.#isCooling) {
+      this.#source.detach(this)
       return
     }
-    this.#targetTemperatureListener = this.#device.makeCapabilityInstance(
-      TARGET_TEMPERATURE,
-      (value) => {
-        const manual = toTemperature(value)
-        if (manual === null || manual === this.#getTargetTemperature()) {
-          return
-        }
-        this.#app.pushToUI('listened', {
-          capability: this.#names.temperature,
-          name: this.#device.name,
-          value: formatTemperature(manual),
-        })
-        fireAndForget(
-          this.#setThreshold(manual),
-          this.#app,
-          'Failed to set the temperature threshold',
-        )
-      },
-    )
-    this.#app.pushToUI('created', {
-      capability: this.#names.temperature,
-      name: this.#device.name,
-    })
-    await this.#setThreshold(this.#comfortTemperature(temperature))
+    await this.#engage(temperature)
   }
 
   // Leaving the source too: an unadjusted device must not hold a watcher

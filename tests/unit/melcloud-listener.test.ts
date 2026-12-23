@@ -326,6 +326,64 @@ describe(MELCloudListener, () => {
     ).toBe(true)
   })
 
+  it('should leave a unit alone once it stops cooling, the outdoor source still to answer', async () => {
+    const harness = createHarness({ thermostatMode: 'heat' })
+    const outdoor = Promise.withResolvers<undefined>()
+    harness.attach.mockReturnValueOnce(outdoor.promise)
+    await harness.listener.listenToThermostatMode()
+    const { listener } = getInstance(harness, 'thermostat_mode')
+
+    await listener('cool')
+    await listener('heat')
+    harness.detach.mockClear()
+    outdoor.resolve(undefined)
+    await settleListeners()
+
+    expect(
+      harness.mockDevice.capabilityInstances.has('target_temperature'),
+    ).toBe(false)
+    expect(harness.detach).toHaveBeenCalledWith(harness.listener)
+  })
+
+  it('should not adjust a unit released while the outdoor source answers', async () => {
+    const harness = createHarness()
+    const outdoor = Promise.withResolvers<undefined>()
+    harness.attach.mockReturnValueOnce(outdoor.promise)
+    const listening = harness.listener.listenToThermostatMode()
+    await settleListeners()
+
+    await harness.listener.destroy()
+    outdoor.resolve(undefined)
+    await listening
+
+    expect(
+      harness.mockDevice.capabilityInstances.has('target_temperature'),
+    ).toBe(false)
+  })
+
+  // Two waits then end in the same unit: a second listener would leave the
+  // first one alive with nothing holding it, deaf to its release.
+  it('should listen to the target once when cool comes back before the outdoor source answers', async () => {
+    const harness = createHarness({ thermostatMode: 'heat' })
+    const outdoor = Promise.withResolvers<undefined>()
+    harness.attach.mockReturnValue(outdoor.promise)
+    await harness.listener.listenToThermostatMode()
+    const { listener } = getInstance(harness, 'thermostat_mode')
+    harness.pushToUI.mockClear()
+
+    await listener('cool')
+    await listener('heat')
+    await listener('cool')
+    harness.detach.mockClear()
+    outdoor.resolve(undefined)
+    await settleListeners()
+
+    expect(
+      harness.pushToUI.mock.calls.filter(([name]) => name === 'created'),
+    ).toHaveLength(1)
+    expect(harness.detach).not.toHaveBeenCalled()
+  })
+
   it('should not rearm the target listener when cool is reported twice', async () => {
     const harness = createHarness()
     await harness.listener.listenToThermostatMode()

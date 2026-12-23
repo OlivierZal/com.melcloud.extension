@@ -152,6 +152,10 @@ to judge success.
   the shared `WeatherOutdoorSource` default. Sources hold their cooling
   subscribers: watching starts with the first `attach` (single-flight —
   concurrent attaches await one start) and stops with the last `detach`.
+  A listener judges its unit again once the source has answered: one
+  that stopped cooling meanwhile, or was released, is left alone (until
+  2026-12-23 it was adjusted in the mode it had gone to), and one that
+  stopped and started again is listened to once.
   melcloud.mts only imports the source as a type — no runtime cycle.
 - `settings/index.mts` — browser-side settings UI, bundled by esbuild
   into `settings/index.js` as a CLASSIC IIFE (`format: 'iife'`,
@@ -366,14 +370,21 @@ failed:`, carries its Homey id (it carried `device.name` until
   the 10–31 °C `target_temperature` range; the setpoint ceiling is read
   from `capabilitiesObj` at runtime (31 °C fallback). The floor is a
   constant, `MIN_COOLING_TEMPERATURE` (16 °C): that range is the
-  manifest's, one for every mode, where MELCloud holds a unit within its
-  own range per mode, which starts at 16 °C in cooling on every unit read
-  so far. A target computed under it came back on the tile as 16 °C a
+  manifest's, one for every mode, where MELCloud holds a unit within the
+  range it advertises per mode, 16 to 31 °C in cooling on the units read
+  here. A target computed under it came back on the tile as 16 °C a
   second after the write, was taken for a change made by hand, and cost
   the user their own temperature: 16 °C was what the unit got back when
   it stopped cooling (until 2026-12-23, seen in the suite, not reported).
-  A unit whose cooling range starts higher would still do that; none is
-  known here.
+  Two limits stay. (1) Some units advertise 19 to 30 °C (public
+  listings, read the same day): for them the loss remains under 19 °C,
+  and above 38 °C outside a target over 30 °C is answered by 30, taken
+  for a change by hand and asked again without end. The cure is the
+  unit's own range, which com.melcloud reads and would have to serve
+  here; it is not built, and no other constant replaces it. (2) An own
+  temperature under 16 °C is given back to a unit that still cools when
+  the adjustment restarts or is switched off then: the unit keeps 16 °C,
+  and the debt is closed.
 - The comfort setpoint and the debt are ONE record, not two. It is the
   `previous` member of the `adjustments` entry (below): what the device
   held when the app engaged is both the floor the calculation uses and
