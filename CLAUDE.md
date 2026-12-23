@@ -76,8 +76,9 @@ Run the FULL suite before any push — CI runs all of it:
   tools with a `typescript` peer (typescript-eslint).
 - `npm test` / `npm run test:coverage` — vitest; coverage is at 100%
   (branches included) across the whole tree — the settings page
-  (happy-dom) and `scripts/bundle.mts` included; only `.homeybuild/**`
-  is excluded. Keep it there.
+  (happy-dom) and `scripts/bundle.mts` included; only the build output
+  (`.homeybuild/**`) and the agent sessions' worktrees (`.claude/**`,
+  whole checkouts of this repository) are excluded. Keep it there.
 - `npm run build` — esbuild bundle (`scripts/bundle.mts`) + `tsc`
   emit, BOTH into `.homeybuild`. The Homey CLI runs `npm run build`
   when it detects TypeScript — but only AFTER its pre-process copy into
