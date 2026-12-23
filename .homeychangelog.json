@@ -853,5 +853,20 @@
     "pl": "W historii temperatura ustawiona przez Ciebie po regulacji nie jest już pokazywana jako błąd. Dwa budynki, których nazwy wyglądają tak samo, mają teraz zawsze jedno wspólne pole w ustawieniach, tak jak w aplikacji MELCloud. Raporty diagnostyczne nie zawierają już nazw nadanych Twoim urządzeniom. Zawiera aktualizację zabezpieczeń.",
     "ru": "В истории температура, заданная вами после регулировки, больше не отображается как ошибка. Два здания, названия которых выглядят одинаково, теперь всегда занимают одно поле в настройках, как в приложении MELCloud. Диагностические отчёты больше не содержат названий, которые вы дали своим устройствам. Включает обновление безопасности.",
     "sv": "I historiken visas en temperatur som du har ställt in efter justeringen inte längre som ett fel. Två byggnader vars namn ser likadana ut delar nu alltid ett fält i inställningarna, precis som i MELCloud-appen. Diagnostikrapporter innehåller inte längre namnen du har gett dina enheter. Innehåller en säkerhetsuppdatering."
+  },
+  "25.4.0": {
+    "ar": "بدءًا من Homey v13.7.1، يعرض Homey قبل التثبيت ما يمكن لهذا التطبيق فعله: عرض أجهزتك والتحكم بها وعرض موقع جهاز Homey الخاص بك، وهو لازم لقراءة طقس Homey. لا يفعل التطبيق شيئًا أكثر من ذي قبل.",
+    "da": "Fra Homey v13.7.1 viser Homey før installationen, hvad denne app må: se dine enheder, styre dem og se din Homeys placering, som er nødvendig for at læse Homey-vejret. Appen gør ikke mere end før.",
+    "de": "Ab Homey v13.7.1 zeigt Homey vor der Installation an, was diese App darf: Ihre Geräte sehen, sie steuern und den Standort Ihres Homey sehen, der nötig ist, um das Homey-Wetter zu lesen. Die App macht nicht mehr als zuvor.",
+    "en": "From Homey v13.7.1, Homey shows before the installation what this app may do: view your devices, control them, and view the location of your Homey, which is needed to read the Homey weather. The app does nothing more than before.",
+    "es": "A partir de Homey v13.7.1, Homey muestra antes de la instalación lo que esta aplicación puede hacer: ver tus dispositivos, controlarlos y ver la ubicación de tu Homey, necesaria para leer el tiempo de Homey. La aplicación no hace nada más que antes.",
+    "fr": "À partir de Homey v13.7.1, Homey affiche avant l’installation ce que cette app peut faire : voir vos appareils, les contrôler et voir la position de votre Homey, nécessaire pour lire la météo Homey. L’app ne fait rien de plus qu’avant.",
+    "it": "A partire da Homey v13.7.1, Homey mostra prima dell'installazione che cosa può fare questa app: vedere i tuoi dispositivi, controllarli e vedere la posizione del tuo Homey, necessaria per leggere il meteo di Homey. L'app non fa nulla di più rispetto a prima.",
+    "ko": "Homey v13.7.1부터 Homey는 설치 전에 이 앱이 할 수 있는 일을 보여 줍니다. 기기 보기, 기기 제어, 그리고 Homey 날씨를 읽는 데 필요한 Homey 위치 보기입니다. 앱이 하는 일은 이전과 같습니다.",
+    "nl": "Vanaf Homey v13.7.1 toont Homey vóór de installatie wat deze app mag doen: je apparaten bekijken, ze bedienen en de locatie van je Homey bekijken, die nodig is om het Homey-weer te lezen. De app doet niet meer dan voorheen.",
+    "no": "Fra Homey v13.7.1 viser Homey før installasjonen hva denne appen kan gjøre: se enhetene dine, styre dem og se plasseringen til din Homey, som trengs for å lese Homey-været. Appen gjør ikke mer enn før.",
+    "pl": "Od Homey v13.7.1 Homey pokazuje przed instalacją, co ta aplikacja może robić: wyświetlać Twoje urządzenia, sterować nimi i wyświetlać lokalizację Twojego Homey, potrzebną do odczytania pogody Homey. Aplikacja nie robi nic więcej niż wcześniej.",
+    "ru": "Начиная с Homey v13.7.1, перед установкой Homey показывает, что может делать это приложение: просматривать ваши устройства, управлять ими и просматривать местоположение вашего Homey, нужное для чтения погоды Homey. Приложение не делает ничего сверх прежнего.",
+    "sv": "Från och med Homey v13.7.1 visar Homey före installationen vad den här appen får göra: se dina enheter, styra dem och se platsen för din Homey, som behövs för att läsa Homey-vädret. Appen gör inget mer än tidigare."
   }
 }
