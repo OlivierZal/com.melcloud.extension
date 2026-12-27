@@ -89,12 +89,12 @@ The floor the device runs is a third, distinct declaration:
 
 `@olivierzal/homey-kit` carries the primitives the three apps share. What
 stays local here stays by measurement, and
-[`CLAUDE.md`](CLAUDE.md) records each verdict with its reason — the
-`NotFoundError` whose exact message the settings page matches on,
-`homey-api-override.d.ts`, the `cast` test helper. Adopting the kit
-version blind would break behaviour no test watches. If you diverge,
-write the verdict down; an unrecorded divergence is indistinguishable
-from an oversight.
+[the tooling record](.claude/decisions/tooling.md) keeps each verdict
+with its reason — the `NotFoundError` whose exact message the settings
+page matches on, `homey-api-override.d.ts`, the `cast` test helper.
+Adopting the kit version blind would break behaviour no test watches. If
+you diverge, write the verdict down; an unrecorded divergence is
+indistinguishable from an oversight.
 
 ## On-device testing
 
@@ -124,8 +124,9 @@ breaks.
 - Companion docs are part of a change's definition of done: a pull
   request that changes behaviour, API surface, requirements or process
   updates [`README.md`](README.md), this file,
-  [`SECURITY.md`](SECURITY.md) and [`CLAUDE.md`](CLAUDE.md) in the same
-  pull request — never in a later sweep.
+  [`SECURITY.md`](SECURITY.md), and [`CLAUDE.md`](CLAUDE.md) with the
+  rules and decisions under `.claude/`, in the same pull request — never
+  in a later sweep.
 - All required checks must pass, and every review thread must end
   resolved: with a change when the point holds, or with a reasoned reply
   when it does not.
