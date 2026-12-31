@@ -7,8 +7,8 @@ and behind the `release` skill.
 
 Homey app extending com.melcloud with automatic cooling adjustment based
 on an outdoor temperature source. ESM only. Two Node floors, never
-confused: `engines` (`^22.23.0 || ^24.18.0 || >=26.4.0`, `.nvmrc` on
-its lower bound) is the TOOLCHAIN floor, derived from the installed
+confused: `engines` (`^22.23.0 || ^24.18.0 || >=26.4.0`)
+is the TOOLCHAIN floor, derived from the installed
 tree the way configs derives its own; the DEVICE floor is the
 manifest's `compatibility` (`>=12.9.0`, Athom's Node 22 boundary — see
 `runtime-floors.md`). It

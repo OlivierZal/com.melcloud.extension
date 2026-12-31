@@ -68,9 +68,9 @@ day. When the two disagree, the rule is right and this file is history.
   `eslint-plugin-package-json`, `eslint-plugin-jsdoc` and jsdoc's two
   parsers `^22.22.2 || >=24.15.0`; vitest 5
   `^22.12.0 || ^24.0.0 || >=26.0.0`; their intersection,
-  `^22.23.0 || ^24.18.0 || >=26.4.0`, is the value `engines` carries,
-  with `.nvmrc` on its lower bound; re-derive it when that tree
-  moves). A SHIPPED dependency's engine never enters the derivation:
+  `^22.23.0 || ^24.18.0 || >=26.4.0`, is the value `engines` carries;
+  re-derive it when that tree moves). A SHIPPED dependency's engine
+  never enters the derivation:
   it speaks about the device runtime, where this app runs on the
   Node 22 firmware regardless, and folding a higher one in would raise
   the toolchain floor to a Node no Homey ships — `homey-api` once

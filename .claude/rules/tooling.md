@@ -28,9 +28,12 @@ The record is `.claude/decisions/tooling.md`.
   The settings manager is narrowed in `types.mts`. The older
   `interface Homey extends HomeyLib` block collides under the 1.x types, and
   `skipLibCheck` hides it: never bring it back.
-- `.nvmrc` is the floor of the tooling, and `engines` its range: derive both
-  from the dependency tree, never by hand. The CI leg on 22.20 runs below
-  it on purpose: that is the Homey's Node.
+- `engines` is the range of the tooling: derive it from the dependency tree,
+  never by hand. `.nvmrc` is the Node to develop on, `26`, decided in
+  configs for the family.
+- The CI legs on 22 and 22.20 are the Homey's Node, and nobody's own machine
+  tests on it any more: never drop one. 22.20 runs below `engines` on
+  purpose.
 - The store workflows are stubs over homey-kit's reusables, the others over
   configs'.
 - SonarCloud's automatic analysis stays off for this project: it conflicts
