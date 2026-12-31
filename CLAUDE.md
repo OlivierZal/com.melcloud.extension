@@ -6,8 +6,8 @@ what the unit accepts. The outdoor source is chosen for each unit. One
 settings page, no driver, 13 languages.
 
 ESM only. The code runs in two places: on the user's Homey, Node 22, and
-in the web page of the phone app. `.nvmrc` names a newer Node, the one the
-tooling needs.
+in the web page of the phone app. `.nvmrc` names a newer Node, the one to
+develop on.
 
 It reaches the units through Homey's local Web API (`homey-api`) and
 nothing else. How a unit behaves is fixed in `com.melcloud`, a repository
