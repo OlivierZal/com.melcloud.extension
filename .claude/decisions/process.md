@@ -7,22 +7,14 @@ and behind the `release` skill.
 
 Homey app extending com.melcloud with automatic cooling adjustment based
 on an outdoor temperature source. ESM only. Two Node floors, never
-confused: `engines` (`^22.23.0 || ^24.18.0 || >=26.4.0`, `.nvmrc` on
-its lower bound) is the TOOLCHAIN floor, derived from the installed
+confused: `engines` (`^22.23.0 || ^24.18.0 || >=26.4.0`)
+is the TOOLCHAIN floor, derived from the installed
 tree the way configs derives its own; the DEVICE floor is the
 manifest's `compatibility` (`>=12.9.0`, Athom's Node 22 boundary — see
 `runtime-floors.md`). It
 talks to the MELCloud devices exclusively through the local Homey API
 (`homey-api`) — device behavior is fixed in com.melcloud (sibling repo
 with its own CLAUDE.md), never worked around here.
-
-`.nvmrc` stopped naming a floor on 2026-12-31: it is the Node to develop
-on, 26, decided in configs, whose record on dependencies has the reasons
-and the measures. The app emits the same `.homeybuild` to the byte on
-22.24.0 and on 26.15.1, and the CI keeps its 22 and 22.20 legs, whose
-suites are now alone in testing it on the Homey's Node. Athom's CLI gains
-by it: it asks for Node 24 or newer, and `npx homey` settled for 4.4.0 under
-Node 22 where Node 26 takes 4.10.0.
 
 ## Repo process
 
